@@ -1,0 +1,25 @@
+№1 
+а) метод должен принимать два параметра типа int и ничего не возвращать (void)
+пример: static void ChangeScore(int oldScore, int newScore)
+
+b) оператор ?. нужен для проверки на null. Если у делегата нет подписчиков, то он не будет вызван
+
+c) если поле ScoreChanged является публичным, то его можно вызвать за пределами класса. Для решения этой проблемы нужно использовать event
+public event OnScoreChanged? ScoreChanged
+
+№2
+Action<string> NotifyPlayer;
+Action тк метод принимает string и ничего не возвращает
+
+Func<int, float, int> CalculateDamage;
+Func тк метод принимает int и float, а возвращает int
+
+Predicate<Enemy> IsEnemyAlive;
+Predicate тк метод принимает Enemy и возвращает bool
+
+№3
+а)
+Лог: подобран Меч
+Звук: подобрание Меч
+b) onItemPicked равна null тк все методы были отписаны от дилегата
+с) да можно, если сначала записать лямбду в переменную, а потом с помощью этой же переменной удалить её из дилегата
